@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this note, please cite it as below."
+title: "Counting four-colourings at a vertex of degree five: lemmas, conjectures and evidence"
+authors:
+  - family-names: Siemaszko
+    given-names: "Jakub Piotr"
+date-released: 2026-12-14
+version: "0.1"
+license: CC-BY-4.0
+repository-code: "https://github.com/JacobSiemaszko/White-papers"
+abstract: >-
+  Research note, not peer-reviewed, written by an AI model (Claude, Anthropic).
+  It contains no proof of the four colour theorem. It studies Kempe's step at a
+  vertex of degree 5: the quarter law conjectured by Dvorak and Lidicky (at least
+  a quarter of the 4-colourings of T - v extend to v), which implies the theorem.
+  It proves that Kempe's argument is valid except on one class of colourings,
+  gives a description by two particles on the ring with a winding-number form of
+  the law and a parity invariant, states sharper conjectures with complete
+  enumerations up to 26 vertices, and records thirty-two routes that fail, each
+  with its reason. All scripts are included.

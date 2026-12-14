@@ -1,0 +1,45 @@
+// Vertex version of Kempe locking: D = T - v (v of degree 5). Kempe graph on the 4-colourings of D (up to permutation): swap any one
+// Kempe chain of D. Reports every Kempe class that contains no good colouring (ring with 3 colours) = "locked class".
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#define MX 32
+#define MAXC 4000000
+int n,A_[MX][MX],rot[MX][MX],deg[MX],m,nbr[MX][MX],dg[MX],ordv[MX],col[MX];
+uint64_t *code; unsigned char *isgood; int *par; long long nc;
+static uint64_t enc(const int*c){ uint64_t x=0; for(int i=0;i<m;i++) x=(x<<2)|c[i]; return x; }
+static void rec(int i,int mx){ if(i==m){ if(nc<MAXC){ code[nc]=enc(col); int msk=0; for(int j=0;j<5;j++)msk|=1<<col[j]; isgood[nc]=(msk!=15); } nc++; return; }
+  int used=0; for(int t=0;t<dg[i];t++){int y=nbr[i][t]; if(y<i) used|=1<<col[y];}
+  int top=mx+1>3?3:mx+1; for(int c=0;c<=top;c++) if(!(used>>c&1)){ col[i]=c; rec(i+1,c>mx?c:mx);} }
+static int find(int x){ while(par[x]!=x){ par[x]=par[par[x]]; x=par[x]; } return x; }
+static long long lookup(uint64_t x){ long long lo=0,hi=nc-1; while(lo<=hi){ long long mid=(lo+hi)/2; if(code[mid]==x) return mid; if(code[mid]<x) lo=mid+1; else hi=mid-1; } return -1; }
+int main(int argc,char**argv){ char line[4000]; long long cases=0,locked=0,multi=0; int verbose=argc>1?atoi(argv[1]):1;
+  code=malloc(sizeof(uint64_t)*MAXC); isgood=malloc(MAXC); par=malloc(sizeof(int)*MAXC);
+  while(fgets(line,sizeof line,stdin)){ char*p=line; n=strtol(p,&p,10); if(n<4||n>=MX)continue; while(*p==' ')p++;
+    memset(A_,0,sizeof A_); int v=0; deg[0]=0;
+    for(;*p&&*p!='\n';p++){ if(*p==','){v++;deg[v]=0;} else {int w=*p-'a'; rot[v][deg[v]++]=w; A_[v][w]=A_[w][v]=1;} }
+    for(int x=0;x<n;x++) if(deg[x]==5){
+      int seen[MX]={0}; m=0; seen[x]=1; for(int i=0;i<5;i++){ordv[m++]=rot[x][i]; seen[rot[x][i]]=1;}
+      while(m<n-1){int b2=-1,bs=-1; for(int y=0;y<n;y++) if(!seen[y]){int sc=0; for(int j=0;j<m;j++) sc+=A_[y][ordv[j]]; if(sc>bs){bs=sc;b2=y;}} ordv[m++]=b2; seen[b2]=1;}
+      for(int i=0;i<m;i++){dg[i]=0; for(int j=0;j<m;j++) if(A_[ordv[i]][ordv[j]]) nbr[i][dg[i]++]=j;}
+      nc=0; for(int i=0;i<m;i++) col[i]=-1; rec(0,-1); if(nc>=MAXC){printf("too many colourings\n"); continue;}
+      cases++; for(long long i=0;i<nc;i++) par[i]=i;
+      int c[MX],c2[MX],vis[MX],st[MX];
+      for(long long i=0;i<nc;i++){ uint64_t x2=code[i]; for(int k=m-1;k>=0;k--){ c[k]=x2&3; x2>>=2; }
+        for(int t=1;t<=3;t++){ memset(vis,0,sizeof(int)*m);
+          for(int s=0;s<m;s++) if(!vis[s]){ int sp=0; st[sp++]=s; vis[s]=1; memcpy(c2,c,sizeof(int)*m); c2[s]^=t;
+            while(sp){ int u=st[--sp]; for(int e=0;e<dg[u];e++){ int w=nbr[u][e]; if(!vis[w]&&(c[w]==c[s]||c[w]==(c[s]^t))){ vis[w]=1; c2[w]^=t; st[sp++]=w; } } }
+            int mp[4]={-1,-1,-1,-1},nx=0,c3[MX]; for(int k=0;k<m;k++){ if(mp[c2[k]]<0) mp[c2[k]]=nx++; c3[k]=mp[c2[k]]; }
+            long long j=lookup(enc(c3)); if(j<0){printf("LOOKUP FAIL\n"); continue;}
+            int a=find(i),b=find(j); if(a!=b) par[a]=b; } } }
+      // components
+      static int *cntg=NULL,*cnta=NULL; if(!cntg){cntg=calloc(MAXC,sizeof(int)); cnta=calloc(MAXC,sizeof(int));}
+      for(long long i=0;i<nc;i++){ int r=find(i); cnta[r]++; cntg[r]+=isgood[i]; }
+      int ncomp=0,nlock=0; long long locksz=0,tg=0; for(long long i=0;i<nc;i++){ tg+=isgood[i]; if(par[i]==i){ ncomp++; if(cntg[i]==0){ nlock++; locksz+=cnta[i]; } } }
+      if(ncomp>1) multi++;
+      if(nlock){ locked++; if(verbose) printf("LOCKED n=%d v=%c classes=%d locked classes=%d (colourings %lld of %lld, good %lld) degs:",n,'a'+x,ncomp,nlock,locksz,nc,tg);
+        if(verbose){ for(int i=0;i<5;i++) printf(" %d",deg[rot[x][i]]); printf("  %s",line); } }
+      for(long long i=0;i<nc;i++){ cnta[i]=0; cntg[i]=0; }
+    } }
+  printf("cases=%lld with more than one Kempe class=%lld with a locked class=%lld\n",cases,multi,locked); return 0; }
