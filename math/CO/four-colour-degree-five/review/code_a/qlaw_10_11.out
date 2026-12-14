@@ -1,0 +1,4 @@
+n=10
+{'cases_d6': 368, 'cases_d4': 596, 'cases_d5': 489, 'cases_d7': 212, 'FD_neg_at_2.8': 302, 'L5_pos_at_2.8': 302, 'S4_negative': 29, 'FD_pos_at_2.8': 9, 'L5_neg_at_2.8': 9, 'd6_M4_negative': 3}
+n=11
+{'cases_d7': 1301, 'cases_d4': 3360, 'cases_d6': 2048, 'cases_d5': 2747, 'FD_pos_at_2.8': 1631, 'L5_neg_at_2.8': 1631, 'S4_negative': 166, 'FD_neg_at_2.8': 104, 'L5_pos_at_2.8': 104, 'd6_M4_negative': 21}
