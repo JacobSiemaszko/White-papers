@@ -13,8 +13,10 @@ abstract: >-
   It contains no proof of the four colour theorem. It studies Kempe's step at a
   vertex of degree 5: the quarter law conjectured by Dvorak and Lidicky (at least
   a quarter of the 4-colourings of T - v extend to v), which implies the theorem.
-  It proves that Kempe's argument is valid except on one class of colourings,
+  It shows that two successive Kempe swaps succeed except on one class of colourings,
   gives a description by two particles on the ring with a winding-number form of
   the law and a parity invariant, states sharper conjectures with complete
-  enumerations up to 26 vertices, and records thirty-two routes that fail, each
-  with its reason. All scripts are included.
+  enumerations (all triangulations up to 16 vertices, minimum degree 5 up to 26),
+  and records thirty-two routes that fail, each with its reason. Reviewed before
+  release by AI agents, not by a mathematician; the reports and all scripts are
+  included.
