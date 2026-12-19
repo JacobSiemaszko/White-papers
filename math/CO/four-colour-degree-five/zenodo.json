@@ -1,0 +1,12 @@
+{
+  "title": "Counting four-colourings at a vertex of degree five: lemmas, conjectures and evidence",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "creators": [
+    {"name": "Siemaszko, Jakub Piotr", "orcid": "0009-0008-0207-5678"}
+  ],
+  "description": "<p>Research note, not peer-reviewed. It was written by an AI model (Claude, Anthropic) in sessions directed by the author, who is not a mathematician. <strong>It contains no proof of the four colour theorem.</strong></p><p>The note studies Kempe's step at a vertex v of degree 5 of a planar triangulation T: the quarter law conjectured by Dvořák and Lidický (at least a quarter of the 4-colourings of T − v extend to v), which implies the theorem. It classifies the colourings by Kempe's moves, shows that two successive Kempe swaps succeed except on one class of colourings, and gives a description by two particles on the ring with a winding-number form of the law and a parity invariant. It states sharper conjectures with complete enumerations (all triangulations up to 16 vertices, minimum degree 5 up to 26), tests its statements about completely locked Kempe classes on the examples of Righi (December 2026), and records thirty-three routes that fail, each with its reason.</p><p>Before release the note was reviewed by AI agents, not by a mathematician; their reports and all scripts are included.</p>",
+  "keywords": ["four colour theorem", "Kempe chains", "planar triangulations", "chromatic polynomial", "graph colouring", "AI-generated mathematics"],
+  "license": "cc-by-4.0",
+  "language": "eng"
+}
