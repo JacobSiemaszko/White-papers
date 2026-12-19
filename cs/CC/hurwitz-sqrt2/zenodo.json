@@ -1,0 +1,13 @@
+{
+  "record": "24032205",
+  "title": "An N^sqrt(2)+o(1) upper bound for Hurwitz's sum-of-squares problem from the ETH-refutation construction",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "creators": [
+    {"name": "Siemaszko, Jakub Piotr", "orcid": "0009-0008-0207-5678"}
+  ],
+  "description": "<p>Research note, not peer-reviewed. The content was produced by an AI model (Claude, Anthropic) in sessions directed by the author, who is not a mathematician; see the note for details.</p><p>Theorem B of \"A 2^{o(n)} Time Algorithm for 3-SAT\" (Claude/Anthropic, Oct 2026) decomposes the crossing [x=v][y=u] into pieces of low row- and column-rank. Counting the rank-1 terms of that decomposition in the cheaper direction gives P(N) &le; N^{sqrt(2)+o(1)} for Naslund's crossing-width P(N), hence B_Q(SOS_N) &le; N^{sqrt(2)+o(1)} and sigma_C(N) &le; N^{sqrt(2)+o(1)}, improving the exponent 1.615 of Hrube&scaron; (CCC 2024). The result depends on the correctness of Theorem B.</p>",
+  "keywords": ["Hurwitz problem", "sum of squares", "arithmetic complexity", "AI-generated mathematics"],
+  "license": "cc-by-4.0",
+  "language": "eng"
+}

@@ -1,0 +1,41 @@
+# One Zenodo record per note. See tools/README.md.
+name: Zenodo deposit
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. math-CO-four-colour-degree-five-v0.1"
+        required: true
+      publish:
+        description: "Publish on Zenodo (cannot be undone). Off = leave a draft"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: zenodo-deposit
+
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Check out the tools (default branch)
+        uses: actions/checkout@v4
+      - name: Check out the note at the tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          path: src
+      - name: Deposit
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          PUBLISH: ${{ (github.event_name == 'release' && vars.ZENODO_AUTOPUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then P=--publish; else P=; fi
+          python3 tools/zenodo_deposit.py --tag "$TAG" --src src $P
