@@ -26,3 +26,5 @@ Self-contained examples that run in seconds: `plantri -a 11 | python3 w36/eo.py`
 The author ran none of these files himself before release; the numbers in the note are the ones the AI model reported from its own runs. Nobody else has rerun them. Reports of numbers that do not reproduce are welcome as issues.
 
 License: MIT (see the repository root).
+
+`w37/righi_class.py` and `w37/count67.c` (19 December 2026) read the witness files of M. A. Righi's repository https://github.com/righi/kempe-degree-five (`anc/witness67.txt`, `witness81.txt`, `witness87.txt`), which are not copied here. Usage: `python3 righi_class.py witness67.txt`; `gcc -O3 -o count67 count67.c && ./count67 witness67.txt` (about one minute).

@@ -14,7 +14,7 @@ Notes are filed by field using the [arXiv taxonomy](https://arxiv.org/category_t
 | Path | Title | Status | Date |
 | --- | --- | --- | --- |
 | [`cs/CC/hurwitz-sqrt2/`](cs/CC/hurwitz-sqrt2/note.md) | An N^{√2+o(1)} upper bound for Hurwitz's sum-of-squares problem from the ETH-refutation construction (cross-list: math.RA); [plain-language explainer](cs/CC/hurwitz-sqrt2/explainer.md) | research note, not peer-reviewed; v0.5, DOI (all versions) [10.5281/zenodo.24024689](https://doi.org/10.5281/zenodo.24024689) | 2026-11-07 |
-| [`math/CO/four-colour-degree-five/`](math/CO/four-colour-degree-five/note.md) | Counting four-colourings at a vertex of degree five: lemmas, conjectures and evidence. No proof of the four colour theorem; partial results, conjectures with exhaustive evidence and 32 failed routes ([PDF](math/CO/four-colour-degree-five/note.pdf), [scripts](math/CO/four-colour-degree-five/scripts/)) | research note, not peer-reviewed; v0.1 | 2026-12-14 |
+| [`math/CO/four-colour-degree-five/`](math/CO/four-colour-degree-five/note.md) | Counting four-colourings at a vertex of degree five: lemmas, conjectures and evidence. No proof of the four colour theorem; partial results, conjectures with exhaustive evidence and 33 failed routes ([PDF](math/CO/four-colour-degree-five/note.pdf), [scripts](math/CO/four-colour-degree-five/scripts/)) | research note, not peer-reviewed; v0.1 | 2026-12-14 |
 
 ## Licenses
 

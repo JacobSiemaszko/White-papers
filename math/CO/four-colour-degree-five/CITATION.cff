@@ -4,7 +4,7 @@ title: "Counting four-colourings at a vertex of degree five: lemmas, conjectures
 authors:
   - family-names: Siemaszko
     given-names: "Jakub Piotr"
-date-released: 2026-12-14
+date-released: 2026-12-19
 version: "0.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/JacobSiemaszko/White-papers"
@@ -17,6 +17,6 @@ abstract: >-
   gives a description by two particles on the ring with a winding-number form of
   the law and a parity invariant, states sharper conjectures with complete
   enumerations (all triangulations up to 16 vertices, minimum degree 5 up to 26),
-  and records thirty-two routes that fail, each with its reason. Reviewed before
+  and records thirty-three routes that fail, each with its reason. Reviewed before
   release by AI agents, not by a mathematician; the reports and all scripts are
   included.
